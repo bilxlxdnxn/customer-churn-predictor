@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <!-- Header Section -->
+    <div class="text-center mb-12 space-y-4 fade-in">
+        <h1 class="text-5xl md:text-6xl font-light text-gray-800 tracking-tight">
+            Customer Churn Predictor
+        </h1>
+        <p class="text-xl text-gray-600 font-light mt-4">
+            Analyze customer data to predict churn risk with precision
+        </p>
+    </div>
+
+    <!-- Form Section -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 md:p-12 space-y-8 fade-in">
+        <form action="/predict" method="POST" class="space-y-8">
+            
+            <!-- Personal Information Section -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-light text-gray-700 border-b border-gray-200 pb-2">Personal Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="gender" class="block text-sm font-medium text-gray-700">Gender</label>
+                        <select id="gender" name="gender" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="senior_citizen" class="block text-sm font-medium text-gray-700">Senior Citizen</label>
+                        <select id="senior_citizen" name="senior_citizen" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="partner" class="block text-sm font-medium text-gray-700">Partner</label>
+                        <select id="partner" name="partner" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="dependents" class="block text-sm font-medium text-gray-700">Dependents</label>
+                        <select id="dependents" name="dependents" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Information Section -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-light text-gray-700 border-b border-gray-200 pb-2">Service Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="phone_service" class="block text-sm font-medium text-gray-700">Phone Service</label>
+                        <select id="phone_service" name="phone_service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="multiple_lines" class="block text-sm font-medium text-gray-700">Multiple Lines</label>
+                        <select id="multiple_lines" name="multiple_lines" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No phone service">No phone service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="internet_service" class="block text-sm font-medium text-gray-700">Internet Service</label>
+                        <select id="internet_service" name="internet_service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="DSL">DSL</option>
+                            <option value="Fiber optic">Fiber optic</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="online_security" class="block text-sm font-medium text-gray-700">Online Security</label>
+                        <select id="online_security" name="online_security" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="online_backup" class="block text-sm font-medium text-gray-700">Online Backup</label>
+                        <select id="online_backup" name="online_backup" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="device_protection" class="block text-sm font-medium text-gray-700">Device Protection</label>
+                        <select id="device_protection" name="device_protection" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="tech_support" class="block text-sm font-medium text-gray-700">Tech Support</label>
+                        <select id="tech_support" name="tech_support" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="streaming_tv" class="block text-sm font-medium text-gray-700">Streaming TV</label>
+                        <select id="streaming_tv" name="streaming_tv" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="streaming_movies" class="block text-sm font-medium text-gray-700">Streaming Movies</label>
+                        <select id="streaming_movies" name="streaming_movies" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No internet service">No internet service</option>
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Information Section -->
+            <div class="space-y-4">
+                <h3 class="text-xl font-light text-gray-700 border-b border-gray-200 pb-2">Billing Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <label for="tenure" class="block text-sm font-medium text-gray-700">Tenure (months)</label>
+                        <input type="number" id="tenure" name="tenure" required min="0" max="100" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800" placeholder="Enter tenure in months">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="monthly_charges" class="block text-sm font-medium text-gray-700">Monthly Charges ($)</label>
+                        <input type="number" id="monthly_charges" name="monthly_charges" required min="0" step="0.01" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800" placeholder="Enter monthly charges">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="total_charges" class="block text-sm font-medium text-gray-700">Total Charges ($)</label>
+                        <input type="number" id="total_charges" name="total_charges" required min="0" step="0.01" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800" placeholder="Enter total charges">
+                    </div>
+                    <div class="space-y-2">
+                        <label for="contract_type" class="block text-sm font-medium text-gray-700">Contract Type</label>
+                        <select id="contract_type" name="contract_type" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="Month-to-month">Month-to-month</option>
+                            <option value="One year">One year</option>
+                            <option value="Two year">Two year</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="paperless_billing" class="block text-sm font-medium text-gray-700">Paperless Billing</label>
+                        <select id="paperless_billing" name="paperless_billing" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label for="payment_method" class="block text-sm font-medium text-gray-700">Payment Method</label>
+                        <select id="payment_method" name="payment_method" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-muted-blue focus:border-transparent transition-all duration-300 outline-none text-gray-800 bg-white">
+                            <option value="Electronic check">Electronic check</option>
+                            <option value="Mailed check">Mailed check</option>
+                            <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                            <option value="Credit card (automatic)">Credit card (automatic)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button 
+                    type="submit"
+                    class="w-full bg-gradient-to-r from-muted-blue to-muted-purple text-white py-4 px-6 rounded-lg font-medium text-lg hover:scale-105 hover:shadow-xl transition-all duration-300 ease-in-out transform"
+                >
+                    Predict Churn Risk
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Footer Note -->
+    <p class="text-center text-gray-500 text-sm mt-8 font-light">
+        Enter customer information to receive an instant churn risk prediction
+    </p>
+</div>
+{% endblock %}
+
