@@ -4,10 +4,27 @@ A web application that predicts whether a telecom customer is likely to churn, b
 
 Users fill out a form with customer attributes (demographics, services, billing), and the app returns a churn/no-churn prediction with a probability score.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/73149c9d-bb29-493a-9928-a44785517bbb" width="100%" height="400" style="object-fit: cover; object-position: top;" />
+    </td>
+    <td width="50%" align="center">
+      <img src="https://github.com/user-attachments/assets/bca9be29-8855-4609-9256-e92c319601c8" width="100%" height="400" style="object-fit: cover; object-position: top;" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Input form</sub></td>
+    <td align="center"><sub>Prediction result</sub></td>
+  </tr>
+</table>
+
 ## Tech Stack
 
 - **Backend**: Python, Flask
-- **ML Model**: scikit-learn RandomForestClassifier (pre-trained, loaded from pickle)
+- **ML Model**: Trained and compared RandomForestClassifier, XGBoost, and DecisionTreeClassifier using cross-validation; best-performing model (RandomForestClassifier) saved as a pickle file
 - **Frontend**: HTML, Tailwind CSS (CDN), Jinja2 templating
 - **Dataset**: [IBM Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn) (included as CSV for reference/retraining)
 
@@ -18,7 +35,7 @@ Users fill out a form with customer attributes (demographics, services, billing)
 ├── app.ipynb                      # Jupyter notebook (data exploration, model training)
 ├── customer_churn_model.pkl       # Trained RandomForestClassifier and feature list
 ├── encoders.pkl                   # Fitted LabelEncoders for categorical features
-├── telco_customer_churn.csv                   # Source dataset
+├── telco_customer_churn.csv       # Source dataset
 ├── requirements.txt               # Python dependencies
 ├── templates/
 │   ├── base.html                  # Base template (Tailwind config, layout)
@@ -68,7 +85,9 @@ The result page shows:
 
 ## Model Details
 
-The model is a `RandomForestClassifier` trained in `app.ipynb` on the Telco Customer Churn dataset. Categorical features are encoded with `LabelEncoder` instances saved in `encoders.pkl`. The model and its expected feature order are stored together in `customer_churn_model.pkl`.
+Three models — RandomForestClassifier, XGBoost, and DecisionTreeClassifier — were trained and evaluated in `app.ipynb` using cross-validation. The best-performing model was selected and saved to `customer_churn_model.pkl` along with its expected feature order. Categorical features are encoded with `LabelEncoder` instances saved separately in `encoders.pkl`.
+
+To retrain the model, run the notebook `app.ipynb`. The optional dependencies needed for retraining (matplotlib, seaborn, imbalanced-learn, xgboost, jupyter) are listed as comments in `requirements.txt`.
 
 To retrain the model, run the notebook `app.ipynb`. The optional dependencies needed for retraining (matplotlib, seaborn, imbalanced-learn, xgboost, jupyter) are listed as comments in `requirements.txt`.
 
